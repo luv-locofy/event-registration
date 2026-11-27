@@ -49,7 +49,7 @@ export const LANDING_DEFAULTS = {
     headline_prefix: "The event platform where ideas become",
     rotating_words: ["events.", "experiences.", "communities.", "connections."],
     subhead:
-      "Whatever your event — from workshops to conferences — build branded registration pages, track attendees, and grow your community. No code required.",
+      "Whatever your event from workshops to conferences — build branded registration pages, track attendees, and grow your community. No code required.",
     cta: "Get started",
   } as HeroContent,
   popular_events: {

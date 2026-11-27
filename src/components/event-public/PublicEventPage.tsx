@@ -167,7 +167,7 @@ function Fact({
   icon, label, value, brandColor,
 }: { icon: React.ReactNode; label: string; value: string; brandColor: string }) {
   return (
-    <div className="rounded-2xl bg-card p-5 sm:p-6">
+    <div className="rounded-2xl bg-secondary p-5 sm:p-6 bg-none">
       <div
         className="inline-flex items-center justify-center w-9 h-9 rounded-full mb-3"
         style={{ background: `${brandColor}18`, color: brandColor }}
