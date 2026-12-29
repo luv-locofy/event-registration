@@ -34,7 +34,6 @@ import avatarSarah from "@/assets/avatar-sarah.jpg";
 import avatarMarcus from "@/assets/avatar-marcus.jpg";
 import avatarPriya from "@/assets/avatar-priya.jpg";
 import shotPages from "@/assets/feature-pages.png";
-import shotAnalytics from "@/assets/feature-analytics.png";
 import shotIntegrations from "@/assets/feature-integrations.png";
 
 
@@ -629,7 +628,7 @@ const Landing = () => {
 
 <p  className="text-sm text-muted-foreground ">Rated 4.9 by 1,200 attendees.</p>
 <h4  className="text-base font-semibold text-foreground ">Refund policy</h4>
-
+<p data-qa="D7" className="text-sm text-muted-foreground ">Refunds are free up to 48 hours before doors open.</p>
 <p  className="text-sm text-muted-foreground ">After that we offer a credit note.</p>
 </div>
 </section>
@@ -729,7 +728,7 @@ const Landing = () => {
 </div>
 <div className="flex flex-col items-start gap-3 ">
 <h4  className="text-base font-semibold text-foreground ">Discover</h4>
-<p data-qa="R4" className="text-sm text-muted-foreground ">Discover local meetups</p>
+<p data-qa="R4" className="text-sm text-muted-foreground ">See what is on tonight</p>
 <p  className="text-sm text-muted-foreground ">Filter by city or topic.</p>
 </div>
 <div className="flex flex-col items-start gap-3 ">
@@ -815,14 +814,14 @@ const Landing = () => {
 <section aria-label="Second" className="rounded-2xl border border-border p-6 ">
 <div className="flex flex-col items-start gap-3 ">
 <h3 data-qa="W0" className="text-xl font-semibold text-foreground ">After the event</h3>
-<p data-qa="W1" className="text-sm text-muted-foreground ">Send a thank you note</p>
+<p data-qa="W1" className="text-sm text-muted-foreground ">Post a short survey</p>
 <p  className="text-sm text-muted-foreground ">Archive the guest list.</p>
-<p data-qa="W2" className="text-sm text-muted-foreground ">Publish the photo album.</p>
+
 <p  className="text-sm text-muted-foreground ">Pay the last invoices.</p>
-<p data-qa="W3" className="text-sm text-muted-foreground ">Return the hired chairs.</p>
+
 <p  className="text-sm text-muted-foreground ">Book next year’s venue.</p>
 <p  className="text-sm text-muted-foreground ">Thank the volunteers.</p>
-
+<p data-qa="W3" className="text-sm text-muted-foreground ">Return the hired chairs.</p>
 </div>
 </section>
 <section aria-label="Dialog" className="rounded-2xl border border-border p-6 ">
@@ -832,7 +831,7 @@ const Landing = () => {
 </div>
 </section>
 <section aria-label="Gallery" className="rounded-2xl border border-border p-6 ">
-<h3 data-qa="U0" className="text-xl font-semibold text-foreground ">Inside the product</h3><div className="mt-4 flex gap-4"><img data-qa="U1" src={shotPages} alt="" className="h-28 w-44 rounded-xl object-cover" /><img data-qa="U2" src={shotAnalytics} alt="" className="h-28 w-44 rounded-xl object-cover" /><img data-qa="U3" src={shotIntegrations} alt="" className="h-28 w-44 rounded-xl object-cover" /></div>
+<h3 data-qa="U0" className="text-xl font-semibold text-foreground ">Inside the product</h3><div className="mt-4 flex gap-4"><img data-qa="U3" src={shotIntegrations} alt="" className="h-28 w-44 rounded-xl object-cover" /><img data-qa="U1" src={shotPages} alt="" className="h-28 w-44 rounded-xl object-cover" /></div>
 </section>
 <p data-qa="M4" className="text-sm text-muted-foreground ">Questions? Write to the organisers.</p>
 </div>
