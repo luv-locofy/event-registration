@@ -13,7 +13,6 @@ import { useRegistrationsByEvent } from "@/hooks/useRegistrations";
 import { toast } from "sonner";
 import { useState } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import TemplatePreview from "@/components/TemplatePreview";
 import EventDetailHeader from "@/components/event-detail/EventDetailHeader";
 import EventQuickInfo from "@/components/event-detail/EventQuickInfo";
 import EventAttendeesTable from "@/components/event-detail/EventAttendeesTable";
@@ -185,18 +184,7 @@ const EventDetail = () => {
                   <Label className="mb-3 block">Live preview</Label>
                   <div className="flex justify-center">
                     <div className="origin-top scale-[0.72] -mb-16">
-                      <TemplatePreview
-                        template={event.template || "split"}
-                        eventName={event.name}
-                        description={event.description || ""}
-                        startDate={event.event_date ? new Date(event.event_date).toISOString().split("T")[0] : ""}
-                        startTime={event.event_date ? new Date(event.event_date).toTimeString().slice(0, 5) : ""}
-                        locationType={(event.location_type as "virtual" | "physical" | "hybrid") || "virtual"}
-                        locationValue={event.location_value || ""}
-                        locationAddress=""
-                        flyerUrl={event.background_image_url}
-                        colorMode={((event as any).color_mode as "light" | "dark") || "light"}
-                      />
+                      <p className="p-6 text-sm text-muted-foreground">Open the page to see how it looks.</p>
 
                     </div>
                   </div>
