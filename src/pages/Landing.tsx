@@ -8,7 +8,6 @@ import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { PromoBanner } from "@/components/PromoBanner";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
@@ -34,6 +33,9 @@ import eventSummit from "@/assets/event-vibe-coding-summit.jpg";
 import avatarSarah from "@/assets/avatar-sarah.jpg";
 import avatarMarcus from "@/assets/avatar-marcus.jpg";
 import avatarPriya from "@/assets/avatar-priya.jpg";
+import shotPages from "@/assets/feature-pages.png";
+import shotAnalytics from "@/assets/feature-analytics.png";
+import shotIntegrations from "@/assets/feature-integrations.png";
 
 
 // Feature illustration colors live here; titles/descriptions come from useLandingContent.
@@ -521,7 +523,10 @@ const Landing = () => {
         </div>
       </section>
 
-
+<div className="mx-auto w-full max-w-5xl space-y-6 px-6 py-6">
+<p data-qa="M3" className="text-sm text-muted-foreground ">Tickets are going fast this week.</p>
+<p data-qa="X1a" className="text-sm text-muted-foreground ">Leave the walkways open</p>
+</div>
       {/* Upcoming events showcase */}
       <section className="py-20 lg:py-28 bg-muted/40">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -581,13 +586,12 @@ const Landing = () => {
       </section>
 
       {/* Event guide */}
-<PromoBanner />
 <div className="mx-auto w-full max-w-5xl space-y-6 px-6 py-12">
 <section aria-label="Plan" className="rounded-2xl border border-border p-6 ">
 <div className="flex flex-col items-start gap-3 ">
 <h2 data-qa="C1" className="text-3xl font-bold text-foreground">Plan your event in one afternoon</h2>
 <p data-qa="C2" className="text-sm text-muted-foreground ">Everything you need to announce a date, collect registrations and welcome your guests lives in one workspace.</p>
-<p data-qa="D1" className="text-sm text-muted-foreground ">Takes about two minutes to set up.</p>
+
 <button type="button" data-qa="C3"  className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Start planning</button>
 <p  className="text-sm text-muted-foreground ">Trusted by more than 4,000 community organisers.</p>
 <h3 data-qa="O1" className="text-xl font-semibold text-foreground ">Your checklist at a glance</h3>
@@ -599,36 +603,22 @@ const Landing = () => {
 <ol className="mt-4 space-y-3">
 <li data-qa="LI-a" className="flex items-center gap-4 rounded-xl bg-muted/40 p-4"><span data-qa="N-a" className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">1</span><div><h4 data-qa="T-a" className="text-base font-semibold text-foreground ">Pick a date</h4><p data-qa="P-a" className="text-sm text-muted-foreground ">Choose a day that suits most guests.</p></div></li>
 <li data-qa="LI-b" className="flex items-center gap-4 rounded-xl bg-muted/40 p-4"><span data-qa="N-b" className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">2</span><div><h4 data-qa="T-b" className="text-base font-semibold text-foreground ">Set a budget</h4><p data-qa="P-b" className="text-sm text-muted-foreground ">Decide what you can spend before you book.</p></div></li>
-<li data-qa="LI-c" className="flex items-center gap-4 rounded-xl bg-muted/40 p-4"><span data-qa="N-c" className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">3</span><div><h4 data-qa="T-c" className="text-base font-semibold text-foreground ">Invite speakers</h4><p data-qa="P-c" className="text-sm text-muted-foreground ">Reach out six weeks ahead of the event.</p></div></li>
-<li data-qa="LI-d" className="flex items-center gap-4 rounded-xl bg-muted/40 p-4"><span data-qa="N-d" className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">4</span><div><h4 data-qa="T-d" className="text-base font-semibold text-foreground ">Open registration</h4><p data-qa="P-d" className="text-sm text-muted-foreground ">Publish the page and share the link.</p></div></li>
-<li data-qa="LI-e" className="flex items-center gap-4 rounded-xl bg-muted/40 p-4"><span data-qa="N-e" className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">5</span><div><h4 data-qa="T-e" className="text-base font-semibold text-foreground ">Share the recap</h4><p data-qa="P-e" className="text-sm text-muted-foreground ">Send photos and slides the next morning.</p></div></li>
+<li data-qa="LI-d" className="flex items-center gap-4 rounded-xl bg-muted/40 p-4"><span data-qa="N-d" className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">3</span><div><h4 data-qa="T-d" className="text-base font-semibold text-foreground ">Open registration</h4><p data-qa="P-d" className="text-sm text-muted-foreground ">Publish the page and share the link.</p></div></li>
+<li data-qa="LI-e" className="flex items-center gap-4 rounded-xl bg-muted/40 p-4"><span data-qa="N-e" className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">4</span><div><h4 data-qa="T-e" className="text-base font-semibold text-foreground ">Share the recap</h4><p data-qa="P-e" className="text-sm text-muted-foreground ">Send photos and slides the next morning.</p></div></li>
 </ol>
 </section>
 <section aria-label="Speakers" className="rounded-2xl border border-border p-6 ">
 <h3  className="text-xl font-semibold text-foreground ">Meet the speakers</h3>
 <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
 <div data-qa="CARD-maya" className="rounded-xl bg-card p-5 shadow-sm"><img data-qa="IMG-maya" src={avatarSarah} alt="" className="h-24 w-full rounded-lg object-cover" /><h4 data-qa="SP-maya" className="text-base font-semibold text-foreground mt-3">Maya Chen</h4><p data-qa="ROLE-maya" className="text-sm text-muted-foreground ">Design lead at Northwind</p><a data-qa="VP-maya" href="#profile" className="mt-2 inline-block text-sm font-medium text-primary">View profile</a></div>
-<div data-qa="CARD-omar" className="rounded-xl bg-card p-5 shadow-sm"><img data-qa="IMG-omar" src={avatarMarcus} alt="" className="h-24 w-full rounded-lg object-cover" /><h4 data-qa="SP-omar" className="text-base font-semibold text-foreground mt-3">Omar Farouk</h4><p data-qa="ROLE-omar" className="text-sm text-muted-foreground ">Founder of Lanternworks</p><a data-qa="VP-omar" href="#profile" className="mt-2 inline-block text-sm font-medium text-primary">View profile</a></div>
 <div data-qa="CARD-lena" className="rounded-xl bg-card p-5 shadow-sm"><img data-qa="IMG-lena" src={avatarPriya} alt="" className="h-24 w-full rounded-lg object-cover" /><h4 data-qa="SP-lena" className="text-base font-semibold text-foreground mt-3">Lena Novak</h4><p data-qa="ROLE-lena" className="text-sm text-muted-foreground ">Community manager at Fieldnotes</p><a data-qa="VP-lena" href="#profile" className="mt-2 inline-block text-sm font-medium text-primary">View profile</a></div>
 <div data-qa="CARD-theo" className="rounded-xl bg-card p-5 shadow-sm"><img data-qa="IMG-theo" src={eventJam} alt="" className="h-24 w-full rounded-lg object-cover" /><h4 data-qa="SP-theo" className="text-base font-semibold text-foreground mt-3">Theo Park</h4><p data-qa="ROLE-theo" className="text-sm text-muted-foreground ">Host of the Afterhours podcast</p><a data-qa="VP-theo" href="#profile" className="mt-2 inline-block text-sm font-medium text-primary">View profile</a></div>
-</div>
-</section>
-<section aria-label="Sponsor" className="rounded-2xl border border-border p-6 ">
-<div className="flex flex-col items-start gap-3 ">
-<h3 data-qa="D2" className="text-xl font-semibold text-foreground ">Sponsor spotlight</h3>
-<p data-qa="D2b" className="text-sm text-muted-foreground ">Lanternworks covers the coffee all weekend.</p>
-<button type="button" data-qa="D2c"  className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Become a sponsor</button>
 </div>
 </section>
 <section aria-label="Access" className="rounded-2xl border border-border p-6 ">
 <div className="flex flex-col items-start gap-3 ">
 <p  className="text-sm text-muted-foreground ">Doors open at nine in the morning.</p>
 <p  className="text-sm text-muted-foreground ">Lunch is served in the atrium.</p>
-<p  className="text-sm text-muted-foreground ">Members get a reserved row.</p>
-<p  className="text-sm text-muted-foreground ">Bring your membership card.</p>
-<p data-qa="D3" className="text-sm text-muted-foreground ">Early access ends on Friday night.</p>
-<p  className="text-sm text-muted-foreground ">Guests of members pay half.</p>
-<p  className="text-sm text-muted-foreground ">Ask the front desk for a lanyard.</p>
 <p  className="text-sm text-muted-foreground ">Talks finish by six in the evening.</p>
 <p  className="text-sm text-muted-foreground ">Drinks follow on the terrace.</p>
 </div>
@@ -636,57 +626,49 @@ const Landing = () => {
 <section aria-label="Quote" className="rounded-2xl border border-border p-6 ">
 <div className="flex flex-col items-start gap-3 ">
 <h3  className="text-xl font-semibold text-foreground ">What people say</h3>
-<blockquote data-qa="D6" className="border-l-4 border-primary pl-4 text-lg italic text-foreground">The best run meetup I have been to this year.</blockquote>
+
 <p  className="text-sm text-muted-foreground ">Rated 4.9 by 1,200 attendees.</p>
 <h4  className="text-base font-semibold text-foreground ">Refund policy</h4>
-<p data-qa="D7" className="text-sm text-muted-foreground ">Refunds are free up to 48 hours before doors open.</p>
+
 <p  className="text-sm text-muted-foreground ">After that we offer a credit note.</p>
 </div>
 </section>
 <section aria-label="Included" className="rounded-2xl border border-border p-6 ">
 <div className="grid grid-cols-1 gap-6 md:grid-cols-3"><div className="flex flex-col items-start gap-3 ">
 <h4  className="text-base font-semibold text-foreground ">Registration desk</h4>
-<p data-qa="D8" className="text-sm text-muted-foreground ">Printed badges for every guest.</p>
+
 <p  className="text-sm text-muted-foreground ">Self check-in from any phone.</p>
 <p  className="text-sm text-muted-foreground ">Waitlists that fill themselves.</p>
-
+<p data-qa="NEW8" className="text-sm text-muted-foreground ">Seating plans you can drag around.</p>
 </div>
 <div className="flex flex-col items-start gap-3 ">
 <h4  className="text-base font-semibold text-foreground ">Email reminders</h4>
 <p  className="text-sm text-muted-foreground ">Goes out the day before.</p>
-<p data-qa="D9" className="text-sm text-muted-foreground ">Includes a map of the venue.</p>
+<p data-qa="NEW9" className="text-sm text-muted-foreground ">Sent in the guest’s own language.</p>
 <p  className="text-sm text-muted-foreground ">Replies land in your inbox.</p>
 </div>
 <div className="flex flex-col items-start gap-3 ">
 <h4  className="text-base font-semibold text-foreground ">Live updates</h4>
 <p  className="text-sm text-muted-foreground ">Push room changes in seconds.</p>
-<p data-qa="D10" className="text-sm text-muted-foreground ">Pin a notice to the lobby screen.</p>
-<p data-qa="D10n" className="text-sm text-muted-foreground ">Mute updates after the event.</p>
+
+<p data-qa="D10n" className="text-sm text-muted-foreground ">Pause alerts once the event is over.</p>
 <p  className="text-sm text-muted-foreground ">Works offline too.</p>
 </div></div>
 </section>
 <section aria-label="Moves" className="rounded-2xl border border-border p-6 ">
 <div className="flex flex-col items-start gap-3 ">
 <h3  className="text-xl font-semibold text-foreground ">Getting there</h3>
-<p data-qa="M1" className="text-sm text-muted-foreground ">Trains stop two streets away.</p>
 <p  className="text-sm text-muted-foreground ">Buses run every ten minutes.</p>
 <p  className="text-sm text-muted-foreground ">Bike racks sit by the east door.</p>
-<p data-qa="M2" className="text-sm text-muted-foreground ">Free parking behind the main hall.</p>
+<p data-qa="M1" className="text-sm text-muted-foreground ">Trains stop two streets away.</p>
+
 <p  className="text-sm text-muted-foreground ">Taxis can wait on Mill Lane.</p>
-<p data-qa="M3" className="text-sm text-muted-foreground ">Tickets are going fast this week.</p>
-<p data-qa="M4" className="text-sm text-muted-foreground ">Questions? Write to the organisers.</p>
-<p data-qa="M7" className="text-sm text-muted-foreground ">Step-free access on every floor.</p>
+
+
+<div className="rounded-xl border border-primary p-4"><div className="bg-muted/40 p-2"><p data-qa="M7" className="text-sm text-muted-foreground ">Step-free access on every floor.</p></div></div>
 <p  className="text-sm text-muted-foreground ">Cloakroom open until midnight.</p>
-<h5 data-qa="M8" className="text-sm font-semibold text-foreground">Lost property is kept for a month</h5>
+<span data-qa="M8" className="text-sm font-semibold text-foreground">Lost property is kept for a month</span>
 <p  className="text-sm text-muted-foreground ">Quiet room on the second floor.</p>
-</div>
-</section>
-<section aria-label="Venue" className="rounded-2xl border border-border p-6 ">
-<div className="flex flex-col items-start gap-3 ">
-<h3 data-qa="M5a" className="text-xl font-semibold text-foreground ">Venue checklist</h3>
-<p data-qa="X2" className="text-sm text-muted-foreground ">Confirm the floor plan</p>
-<p  className="text-sm text-muted-foreground ">Test the microphones</p>
-<p  className="text-sm text-muted-foreground ">Print the signs</p>
 </div>
 </section>
 <section aria-label="Catering" className="rounded-2xl border border-border p-6 ">
@@ -697,30 +679,47 @@ const Landing = () => {
 <p  className="text-sm text-muted-foreground ">Order the water</p>
 </div>
 </section>
+<section aria-label="Venue" className="rounded-2xl border border-border p-6 ">
+<div className="flex flex-col items-start gap-3 ">
+<h3 data-qa="M5a" className="text-xl font-semibold text-foreground ">Venue checklist</h3>
+<p data-qa="X2" className="text-sm text-muted-foreground ">Agree the room layout</p>
+<p  className="text-sm text-muted-foreground ">Test the microphones</p>
+<p  className="text-sm text-muted-foreground ">Print the signs</p>
+</div>
+</section>
 <section aria-label="Agenda" className="rounded-2xl border border-border p-6 ">
 <h3  className="text-xl font-semibold text-foreground ">Agenda</h3>
 <ul className="mt-3 space-y-2">
-<li data-qa="AG-a" className="flex gap-6 rounded-lg bg-muted/40 px-4 py-3 text-sm"><span data-qa="AGT-a" className="tabular-nums text-muted-foreground">09:00</span><span data-qa="AGN-a" className="font-medium text-foreground">Welcome coffee</span></li>
-<li data-qa="AG-b" className="flex gap-6 rounded-lg bg-muted/40 px-4 py-3 text-sm"><span data-qa="AGT-b" className="tabular-nums text-muted-foreground">10:00</span><span data-qa="AGN-b" className="font-medium text-foreground">Opening keynote</span></li>
-<li data-qa="AG-c" className="flex gap-6 rounded-lg bg-muted/40 px-4 py-3 text-sm"><span data-qa="AGT-c" className="tabular-nums text-muted-foreground">11:30</span><span data-qa="AGN-c" className="font-medium text-foreground">Hands-on workshop</span></li>
 <li data-qa="AG-d" className="flex gap-6 rounded-lg bg-muted/40 px-4 py-3 text-sm"><span data-qa="AGT-d" className="tabular-nums text-muted-foreground">14:00</span><span data-qa="AGN-d" className="font-medium text-foreground">Panel discussion</span></li>
+<li data-qa="AG-b" className="flex gap-6 rounded-lg bg-muted/40 px-4 py-3 text-sm"><span data-qa="AGT-b" className="tabular-nums text-muted-foreground">10:00</span><span data-qa="AGN-b" className="font-medium text-foreground">Opening keynote</span></li>
 <li data-qa="AG-e" className="flex gap-6 rounded-lg bg-muted/40 px-4 py-3 text-sm"><span data-qa="AGT-e" className="tabular-nums text-muted-foreground">16:00</span><span data-qa="AGN-e" className="font-medium text-foreground">Closing drinks</span></li>
+<li data-qa="AG-a" className="flex gap-6 rounded-lg bg-muted/40 px-4 py-3 text-sm"><span data-qa="AGT-a" className="tabular-nums text-muted-foreground">09:00</span><span data-qa="AGN-a" className="font-medium text-foreground">Welcome coffee</span></li>
+<li data-qa="AG-c" className="flex gap-6 rounded-lg bg-muted/40 px-4 py-3 text-sm"><span data-qa="AGT-c" className="tabular-nums text-muted-foreground">11:30</span><span data-qa="AGN-c" className="font-medium text-foreground">Hands-on workshop</span></li>
 </ul>
+</section>
+<section aria-label="Travel" className="rounded-2xl border border-border p-6 ">
+<div className="flex flex-col items-start gap-3 ">
+<h3  className="text-xl font-semibold text-foreground ">Before you travel</h3>
+<p  className="text-sm text-muted-foreground ">Check the weather first.</p>
+<p data-qa="M2" className="text-sm text-muted-foreground ">Free parking behind the main hall.</p>
+<p  className="text-sm text-muted-foreground ">Pack a refillable bottle.</p>
+<button type="button" data-testid="guide-save" data-qa="I7" className="rounded-lg border border-border px-4 py-2 text-sm">Keep this for tomorrow</button>
+</div>
 </section>
 <section aria-label="Renames" className="rounded-2xl border border-border p-6 ">
 <div className="grid grid-cols-1 gap-6 md:grid-cols-4"><div className="flex flex-col items-start gap-3 ">
 <h4  className="text-base font-semibold text-foreground ">Newsletter</h4>
-<p data-qa="R1" className="text-sm text-muted-foreground ">Recieve weekly updates by email</p>
+<p data-qa="R1" className="text-sm text-muted-foreground ">Receive weekly updates by email</p>
 <p  className="text-sm text-muted-foreground ">Unsubscribe whenever you like.</p>
 </div>
 <div className="flex flex-col items-start gap-3 ">
 <h4  className="text-base font-semibold text-foreground ">Teams</h4>
-<p data-qa="R2" className="text-sm text-muted-foreground ">Bring your whole team along</p>
+<p data-qa="R2" className="text-sm text-muted-foreground ">Seats for everyone at work</p>
 <p  className="text-sm text-muted-foreground ">Billing stays on one invoice.</p>
 </div>
 <div className="flex flex-col items-start gap-3 ">
 <h4  className="text-base font-semibold text-foreground ">Support</h4>
-<p data-qa="R3" className="text-sm text-muted-foreground ">Talk to our sales people</p>
+<p data-qa="R3" className="text-sm text-muted-foreground ">Message us any time</p>
 <p  className="text-sm text-muted-foreground ">Average reply in four minutes.</p>
 </div>
 <div className="flex flex-col items-start gap-3 ">
@@ -730,89 +729,86 @@ const Landing = () => {
 </div>
 <div className="flex flex-col items-start gap-3 ">
 <h4  className="text-base font-semibold text-foreground ">Discover</h4>
-<p data-qa="R4" className="text-sm text-muted-foreground ">Find events near you</p>
+<p data-qa="R4" className="text-sm text-muted-foreground ">Discover local meetups</p>
 <p  className="text-sm text-muted-foreground ">Filter by city or topic.</p>
 </div>
 <div className="flex flex-col items-start gap-3 ">
 <h4  className="text-base font-semibold text-foreground ">Browse</h4>
-<p data-qa="R5" className="text-sm text-muted-foreground ">Browse all upcoming events in your area</p>
+<p data-qa="R5" className="text-sm text-muted-foreground ">Browse all</p>
 <p  className="text-sm text-muted-foreground ">New listings every Monday.</p>
 </div>
 <div className="flex flex-col items-start gap-3 ">
 <h4  className="text-base font-semibold text-foreground ">Accessibility</h4>
-<p data-qa="R6" className="text-sm text-muted-foreground ">Every venue we list has been checked for ramps, lifts, hearing loops and clear signage by a local volunteer.</p>
+<p data-qa="R6" className="text-sm text-muted-foreground ">Every venue we list has been checked for ramps, lifts, hearing loops and clear signage by our own team twice a year.</p>
 <p  className="text-sm text-muted-foreground ">Report a problem from the event page.</p>
 </div>
 <div className="flex flex-col items-start gap-3 ">
 <h4  className="text-base font-semibold text-foreground ">Privacy</h4>
-<p data-qa="R7" className="text-sm text-muted-foreground ">We never sell guest lists, and exports are encrypted before they leave our servers in Frankfurt or Dublin.</p>
+<p data-qa="R7" className="text-sm text-muted-foreground ">Your attendee data stays yours: delete it at any moment and it is wiped from every backup within thirty days.</p>
 <p  className="text-sm text-muted-foreground ">Read the full policy online.</p>
 </div></div>
 </section>
 <section aria-label="Pricing" className="rounded-2xl border border-border p-6 ">
-<div className="grid grid-cols-3 gap-4"><div data-qa="PC-st" className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Starter</h4><span data-qa="PR-st" className="text-3xl font-bold text-foreground">$19</span><p  className="text-sm text-muted-foreground ">per month</p><p  className="text-sm text-muted-foreground ">For a single meetup</p></div>
-<div data-qa="PC-tm" className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Team</h4><span data-qa="PR-tm" className="text-3xl font-bold text-foreground">$49</span><p  className="text-sm text-muted-foreground ">per month</p><p  className="text-sm text-muted-foreground ">For a yearly programme</p></div>
-<div data-qa="PC-bs" className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Business</h4><span data-qa="PR-bs" className="text-3xl font-bold text-foreground">$99</span><p  className="text-sm text-muted-foreground ">per month</p><p  className="text-sm text-muted-foreground ">For several chapters</p></div></div>
+<div className="grid grid-cols-3 gap-4"><div data-qa="PC-st" className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Starter</h4><span data-qa="PR-st" className="text-3xl font-bold text-foreground">$29</span><p  className="text-sm text-muted-foreground ">per month</p><p  className="text-sm text-muted-foreground ">For a single meetup</p></div>
+<div data-qa="PC-tm" className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Team</h4><span data-qa="PR-tm" className="text-3xl font-bold text-foreground">$99</span><p  className="text-sm text-muted-foreground ">per month</p><p  className="text-sm text-muted-foreground ">For a yearly programme</p></div>
+<div data-qa="PC-bs" className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Business</h4><span data-qa="PR-bs" className="text-3xl font-bold text-foreground">$199</span><p  className="text-sm text-muted-foreground ">per month</p><p  className="text-sm text-muted-foreground ">For several chapters</p></div></div>
 </section>
 <section aria-label="Combined" className="rounded-2xl border border-border p-6 ">
 <div className="flex flex-col items-start gap-3 ">
 <h3  className="text-xl font-semibold text-foreground ">House rules</h3>
-<p data-qa="X1a" className="text-sm text-muted-foreground ">Keep the aisles clear</p>
+
 <p  className="text-sm text-muted-foreground ">Phones on silent please.</p>
-<p data-qa="X1b" className="text-sm text-muted-foreground ">Badges must be worn</p>
-<p data-qa="X3a" className="text-sm text-muted-foreground ">No food in the hall</p>
-<p data-qa="X3" className="text-sm text-muted-foreground ">Photos are welcome</p>
-<p data-qa="X3b" className="text-sm text-muted-foreground ">Keep noise down outside</p>
+
+<p data-qa="X3a" className="text-sm text-muted-foreground ">Eat only in the foyer</p>
+<p data-qa="X3" className="text-sm text-muted-foreground ">Ask before you film</p>
+<p data-qa="X3b" className="text-sm text-muted-foreground ">Leave quietly at night</p>
 <p  className="text-sm text-muted-foreground ">Follow the code of conduct.</p>
-<p data-qa="X4" className="text-sm text-muted-foreground ">Dogs are allowed on a lead.</p>
+
 <p  className="text-sm text-muted-foreground ">Smoking area by the gate.</p>
-
-
+<p data-qa="X4" className="text-sm text-muted-foreground !text-lg !font-bold !text-primary">Dogs are allowed on a lead.</p>
+<p data-qa="X1b" className="text-sm text-muted-foreground ">Wear your name tag at all times</p>
 </div>
 </section>
 <section aria-label="Resources" className="rounded-2xl border border-border p-6 ">
 <div className="grid grid-cols-2 gap-4 md:grid-cols-4"><div className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Hosting guide</h4><p  className="text-sm text-muted-foreground ">Ten tips for first-time hosts.</p><div className="mt-3"><button type="button" data-qa="LM-a"  className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Learn more</button></div></div>
-<div className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Speaker kit</h4><p  className="text-sm text-muted-foreground ">Slides, bios and a run sheet.</p><div className="mt-3"><button type="button" data-qa="LM-b"  className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Learn more</button></div></div>
 <div className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Budget sheet</h4><p  className="text-sm text-muted-foreground ">A template that adds itself up.</p><div className="mt-3"><button type="button" data-qa="LM-c"  className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Learn more</button></div></div>
 <div className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Safety plan</h4><p  className="text-sm text-muted-foreground ">What to do if things go wrong.</p><div className="mt-3"><button type="button" data-qa="LM-d"  className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Learn more</button></div></div></div>
 </section>
 <section aria-label="Venues" className="rounded-2xl border border-border p-6 ">
-<div className="grid grid-cols-3 gap-4"><div className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Mill Hall</h4><p  className="text-sm text-muted-foreground ">Seats 400 people</p><div className="mt-3"><button type="button" data-qa="GD-a"  className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Get directions</button></div></div>
-<div className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">The Glasshouse</h4><p  className="text-sm text-muted-foreground ">Seats 120 people</p><div className="mt-3"><button type="button" data-qa="GD-b"  className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Get directions</button></div></div>
-<div className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Pier Nine</h4><p  className="text-sm text-muted-foreground ">Seats 250 people</p><div className="mt-3"><button type="button" data-qa="GD-c"  className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Get directions</button></div></div></div>
+<div className="grid grid-cols-3 gap-4"><div className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Pier Nine</h4><p  className="text-sm text-muted-foreground ">Seats 250 people</p><div className="mt-3"><button type="button" data-qa="GD-c"  className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Get directions</button></div></div>
+<div className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">Mill Hall</h4><p  className="text-sm text-muted-foreground ">Seats 400 people</p><div className="mt-3"><button type="button" data-qa="GD-a"  className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Get directions</button></div></div>
+<div className="rounded-xl bg-muted/40 p-5"><h4  className="text-base font-semibold text-foreground ">The Glasshouse</h4><p  className="text-sm text-muted-foreground ">Seats 120 people</p><div className="mt-3"><button type="button" data-qa="GD-b"  className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Get directions</button></div></div></div>
 </section>
 <section aria-label="Perks" className="rounded-2xl border border-border p-6 ">
 <ul className="space-y-3"><li className="flex items-center gap-3 text-sm text-foreground"><Star data-qa="IC-a" className="h-6 w-6 text-primary" /><span>Wifi in every room</span></li>
-<li className="flex items-center gap-3 text-sm text-foreground"><Star data-qa="IC-b" className="h-6 w-6 text-primary" /><span>Coffee all day</span></li>
 <li className="flex items-center gap-3 text-sm text-foreground"><Star data-qa="IC-c" className="h-6 w-6 text-primary" /><span>Recording included</span></li>
 <li className="flex items-center gap-3 text-sm text-foreground"><Star data-qa="IC-d" className="h-6 w-6 text-primary" /><span>Childcare on site</span></li></ul>
 </section>
 <section aria-label="Table" className="rounded-2xl border border-border p-6 ">
 <table className="w-full text-left text-sm"><tbody><tr className="border-b border-border"><td className="py-2">Name badges</td><td data-qa="TB-a" className="py-2">Included</td></tr>
-<tr className="border-b border-border"><td className="py-2">Livestream</td><td data-qa="TB-b" className="py-2">Included</td></tr>
-<tr className="border-b border-border"><td className="py-2">Photo wall</td><td data-qa="TB-c" className="py-2">Included</td></tr>
-<tr className="border-b border-border"><td className="py-2">Stage lights</td><td data-qa="TB-d" className="py-2">Included</td></tr></tbody></table>
+<tr className="border-b border-border"><td className="py-2">Stage lights</td><td data-qa="TB-d" className="py-2">Included</td></tr>
+<tr className="border-b border-border"><td className="py-2">Photo wall</td><td data-qa="TB-c" className="py-2">Included</td></tr></tbody></table>
 </section>
 <section aria-label="Media" className="rounded-2xl border border-border p-6 ">
 <div className="flex flex-col items-start gap-3 ">
 <h3  className="text-xl font-semibold text-foreground ">Gallery and search</h3>
-<div className="flex gap-4"><img data-qa="I1" src={eventChill} alt="Main hall" className="h-32 w-56 rounded-xl object-cover" /><img data-qa="I2" src={eventHackathon} alt="" className="h-32 w-56 rounded-xl object-cover" /></div>
-<div className="flex items-center gap-3"><button type="button" data-qa="I3" aria-label="Open extensions" className="flex h-10 w-10 items-center justify-center rounded-full border border-border"><Puzzle className="h-4 w-4" /></button><button type="button" data-qa="I4"  className="flex h-10 w-10 items-center justify-center rounded-full border border-border"><Zap className="h-4 w-4" /></button><button type="button" data-qa="I4b"  className="flex h-10 w-10 items-center justify-center rounded-full border border-border"><PieChart className="h-4 w-4" /></button></div>
-<input data-qa="I5" placeholder="Search events" className="h-10 w-72 rounded-lg border border-border px-3 text-sm" />
+<div className="flex gap-4"><img data-qa="I1" src={eventStartup} alt="Main hall" className="h-32 w-56 rounded-xl object-cover" /></div>
+<div className="flex items-center gap-3"><button type="button" data-qa="I4b"  className="flex h-10 w-10 items-center justify-center rounded-full border border-border"><PieChart className="h-4 w-4" /></button><button type="button" data-qa="I4"  className="flex h-10 w-10 items-center justify-center rounded-full border border-border"><Zap className="h-4 w-4" /></button><button type="button" data-qa="I3" aria-label="Open extensions" className="flex h-10 w-10 items-center justify-center rounded-full border border-border"><Puzzle className="h-4 w-4" /></button></div>
+<input data-qa="I5" placeholder="Search by city, host or topic" className="h-10 w-72 rounded-lg border border-border px-3 text-sm" />
+<img data-qa="I2" src={eventHackathon} alt="" className="h-32 w-56 rounded-xl object-cover" />
+<div data-qa="I6" className="w-full rounded-xl bg-primary/5 p-8"><h4  className="text-base font-semibold text-foreground ">Accessibility tour</h4><p  className="text-sm text-muted-foreground ">Meet at the west stairs.</p><p  className="text-sm text-muted-foreground ">Runs at two.</p><p  className="text-sm text-muted-foreground ">Free for everyone.</p></div>
 
-<div data-qa="I6" className="w-full rounded-xl bg-primary/5 p-8"><h4  className="text-base font-semibold text-foreground ">Accessibility tour</h4><p  className="text-sm text-muted-foreground ">Meet at the west stairs.</p><p  className="text-sm text-muted-foreground ">Runs at noon.</p><p  className="text-sm text-muted-foreground ">Free for everyone.</p></div>
-<button type="button" data-testid="guide-save" data-qa="I7" className="rounded-lg border border-border px-4 py-2 text-sm">Save for later</button>
-<button type="button" data-testid="guide-export" data-qa="I8" className="rounded-lg border border-border px-4 py-2 text-sm">Export calendar</button>
+
 <p  className="text-sm text-muted-foreground ">Pictures by local volunteers.</p>
 </div>
 </section>
 <section aria-label="Style" className="rounded-2xl border border-border p-6 ">
 <div className="flex flex-col items-start gap-3 ">
 <h3  className="text-xl font-semibold text-foreground ">Look and feel</h3>
-<p data-qa="S1" className="text-sm text-muted-foreground ">Colours follow your brand.</p>
-<p data-qa="S2" className="text-sm text-muted-foreground ">Spacing adapts to content.</p>
-<p data-qa="S3" className="text-sm text-muted-foreground ">Only shown on wide screens.</p>
-<p data-qa="S4" className="text-sm text-muted-foreground ">Shown before the launch.</p>
+<p data-qa="S1" className="text-sm text-muted-foreground !text-primary !font-semibold">Colours follow your brand.</p>
+<p data-qa="S2" className="text-sm text-muted-foreground !text-2xl !py-8 !px-6 bg-muted">Spacing adapts to content.</p>
+<p data-qa="S3" className="text-sm text-muted-foreground hidden lg:block">Only shown on wide screens.</p>
+<p data-qa="S4" className="text-sm text-muted-foreground hidden">Shown before the launch.</p>
 <p  className="text-sm text-muted-foreground ">Themes switch at sunset.</p>
 </div>
 </section>
@@ -832,9 +828,13 @@ const Landing = () => {
 <section aria-label="Dialog" className="rounded-2xl border border-border p-6 ">
 <div className="flex flex-col items-start gap-3 ">
 <h3  className="text-xl font-semibold text-foreground ">See it in action</h3>
-<Dialog><DialogTrigger asChild><button type="button" data-qa="G0" className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground">Book a demo</button></DialogTrigger><DialogContent><DialogTitle data-qa="G1">Pick a time for your demo</DialogTitle><p data-qa="G2" className="text-sm text-muted-foreground ">We will call you on the hour.</p><p  className="text-sm text-muted-foreground ">Calls take fifteen minutes.</p><button type="button"   className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Confirm the slot</button></DialogContent></Dialog>
+<Dialog><DialogTrigger asChild><button type="button" data-qa="G0" className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground">Book a demo</button></DialogTrigger><DialogContent><DialogTitle data-qa="G1">Pick a time for your demo</DialogTitle><p data-qa="G2" className="text-sm text-muted-foreground ">Our team rings you at the time you pick.</p><p  className="text-sm text-muted-foreground ">Calls take fifteen minutes.</p><button type="button"   className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Confirm the slot</button></DialogContent></Dialog>
 </div>
 </section>
+<section aria-label="Gallery" className="rounded-2xl border border-border p-6 ">
+<h3 data-qa="U0" className="text-xl font-semibold text-foreground ">Inside the product</h3><div className="mt-4 flex gap-4"><img data-qa="U1" src={shotPages} alt="" className="h-28 w-44 rounded-xl object-cover" /><img data-qa="U2" src={shotAnalytics} alt="" className="h-28 w-44 rounded-xl object-cover" /><img data-qa="U3" src={shotIntegrations} alt="" className="h-28 w-44 rounded-xl object-cover" /></div>
+</section>
+<p data-qa="M4" className="text-sm text-muted-foreground ">Questions? Write to the organisers.</p>
 </div>
 
       {/* Features */}
