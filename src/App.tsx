@@ -32,7 +32,6 @@ import Analytics from "./pages/dashboard/Analytics";
 import Integrations from "./pages/dashboard/Integrations";
 import SettingsPage from "./pages/dashboard/SettingsPage";
 import LandingEditor from "./pages/dashboard/LandingEditor";
-import NotFound from "./pages/NotFound";
 import AcceptCohostInvitation from "./pages/AcceptCohostInvitation";
 
 const queryClient = new QueryClient();
@@ -89,7 +88,7 @@ const App = () => (
                 </ProtectedRoute>
               } />
 
-              <Route path="*" element={<NotFound />} />
+              <Route path="*" element={<Landing />} />
             </Routes>
           </BrowserRouter>
         </TooltipProvider>

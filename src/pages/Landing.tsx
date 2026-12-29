@@ -35,7 +35,6 @@ import avatarSarah from "@/assets/avatar-sarah.jpg";
 import avatarMarcus from "@/assets/avatar-marcus.jpg";
 import avatarPriya from "@/assets/avatar-priya.jpg";
 import shotPages from "@/assets/feature-pages.png";
-import shotAnalytics from "@/assets/feature-analytics.png";
 import shotIntegrations from "@/assets/feature-integrations.png";
 
 
@@ -572,7 +571,7 @@ const Landing = () => {
 
 <p  className="text-sm text-muted-foreground ">Rated 4.9 by 1,200 attendees.</p>
 <h4  className="text-base font-semibold text-foreground ">Refund policy</h4>
-
+<p data-qa="D7" className="text-sm text-muted-foreground ">Refunds are free up to 48 hours before doors open.</p>
 <p  className="text-sm text-muted-foreground ">After that we offer a credit note.</p>
 </div>
 </section>
@@ -672,7 +671,7 @@ const Landing = () => {
 </div>
 <div className="flex flex-col items-start gap-3 ">
 <h4  className="text-base font-semibold text-foreground ">Discover</h4>
-<p data-qa="R4" className="text-sm text-muted-foreground ">Discover local meetups</p>
+<p data-qa="R4" className="text-sm text-muted-foreground ">See what is on tonight</p>
 <p  className="text-sm text-muted-foreground ">Filter by city or topic.</p>
 </div>
 <div className="flex flex-col items-start gap-3 ">
@@ -758,14 +757,14 @@ const Landing = () => {
 <section aria-label="Second" className="rounded-2xl border border-border p-6 ">
 <div className="flex flex-col items-start gap-3 ">
 <h3 data-qa="W0" className="text-xl font-semibold text-foreground ">After the event</h3>
-<p data-qa="W1" className="text-sm text-muted-foreground ">Send a thank you note</p>
+<p data-qa="W1" className="text-sm text-muted-foreground ">Post a short survey</p>
 <p  className="text-sm text-muted-foreground ">Archive the guest list.</p>
-<p data-qa="W2" className="text-sm text-muted-foreground ">Publish the photo album.</p>
+
 <p  className="text-sm text-muted-foreground ">Pay the last invoices.</p>
-<p data-qa="W3" className="text-sm text-muted-foreground ">Return the hired chairs.</p>
+
 <p  className="text-sm text-muted-foreground ">Book next year’s venue.</p>
 <p  className="text-sm text-muted-foreground ">Thank the volunteers.</p>
-
+<p data-qa="W3" className="text-sm text-muted-foreground ">Return the hired chairs.</p>
 </div>
 </section>
 <section aria-label="Dialog" className="rounded-2xl border border-border p-6 ">
@@ -775,7 +774,7 @@ const Landing = () => {
 </div>
 </section>
 <section aria-label="Gallery" className="rounded-2xl border border-border p-6 ">
-<h3 data-qa="U0" className="text-xl font-semibold text-foreground ">Inside the product</h3><div className="mt-4 flex gap-4"><img data-qa="U1" src={shotPages} alt="" className="h-28 w-44 rounded-xl object-cover" /><img data-qa="U2" src={shotAnalytics} alt="" className="h-28 w-44 rounded-xl object-cover" /><img data-qa="U3" src={shotIntegrations} alt="" className="h-28 w-44 rounded-xl object-cover" /></div>
+<h3 data-qa="U0" className="text-xl font-semibold text-foreground ">Inside the product</h3><div className="mt-4 flex gap-4"><img data-qa="U3" src={shotIntegrations} alt="" className="h-28 w-44 rounded-xl object-cover" /><img data-qa="U1" src={shotPages} alt="" className="h-28 w-44 rounded-xl object-cover" /></div>
 </section>
 <section aria-label="Queue" className="rounded-2xl border border-border p-6 ">
 <h3  className="text-xl font-semibold text-foreground ">Order of the day</h3><ol className="mt-3 space-y-2"><li className="flex items-center gap-3 text-sm"><span data-qa="EQN-new" className="w-6 font-bold text-primary">1</span><span data-qa="EQT-new" className="text-foreground">Unlock the doors</span></li>
@@ -838,341 +837,6 @@ const Landing = () => {
 <p data-qa="M4" className="text-sm text-muted-foreground ">Questions? Write to the organisers.</p>
 </div>
 
-      {/* Upcoming events showcase */}
-      <section className="py-20 lg:py-28 bg-muted/40">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-4">
-            <div className="max-w-xl">
-              <h2 className="text-3xl sm:text-5xl font-display text-foreground tracking-[-0.03em] leading-[1.05] mb-3" style={{ fontWeight: titleWeight }}>
-                {popular.title_line_1}
-                <br />
-                {popular.title_line_2}
-              </h2>
-              <p className="text-muted-foreground text-base lg:text-lg">
-                {popular.subhead}
-              </p>
-            </div>
-            <Link to="/auth" className="group inline-flex items-center gap-2 text-primary font-semibold text-sm self-start md:self-end">
-              {popular.cta_label}
-              <span className="w-9 h-9 rounded-full bg-primary text-primary-foreground inline-flex items-center justify-center group-hover:translate-x-1 transition-transform">
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { img: eventHackathon, title: "AI hackathon", tag: "Free", date: "Sat, Mar 28", city: "San Francisco" },
-              { img: eventChill, title: "Chill code workshop", tag: "Free", date: "Thu, Apr 3", city: "London" },
-              { img: eventStartup, title: "Startup weekend", tag: "$25", date: "Fri, Apr 11", city: "New York" },
-              { img: eventSummit, title: "Vibe coding summit", tag: "Free", date: "Sat, Apr 19", city: "Remote" },
-            ].map((event, i) => (
-              <motion.div
-                key={event.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -6 }}
-              >
-                <div className="group cursor-pointer">
-                  <div className="relative rounded-3xl overflow-hidden mb-4 aspect-[4/5]">
-                    <img
-                      src={event.img}
-                      alt={event.title}
-                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/40 via-transparent to-transparent" />
-                    <span className="absolute top-4 left-4 bg-background/95 backdrop-blur text-foreground text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-[0.15em] shadow-sm">
-                      {event.tag}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-primary font-bold uppercase tracking-[0.18em] mb-1.5">{event.date}</p>
-                  <h3 className="font-display font-semibold text-lg text-foreground group-hover:text-primary transition-colors tracking-[-0.01em]">{event.title}</h3>
-                  <p className="text-sm text-muted-foreground mt-0.5">{event.city}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section id="features" className="py-24 lg:py-32 relative overflow-hidden">
-        <div className="absolute inset-0 -z-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[480px] h-[480px] rounded-full bg-primary/5 blur-[120px]" />
-          <div className="absolute top-1/4 right-0 w-[420px] h-[420px] rounded-full bg-primary/5 blur-[120px]" />
-        </div>
-        <div className="max-w-6xl mx-auto px-6 lg:px-8 relative">
-          <motion.div
-            className="text-center mb-16 max-w-2xl mx-auto"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="inline-block text-[11px] font-bold tracking-[0.2em] uppercase text-primary mb-4">{featuresContent.eyebrow}</span>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-display mb-5 text-foreground tracking-[-0.035em] leading-[1.02]" style={{ fontWeight: titleWeight }}>
-              {featuresContent.title_line_1}
-              <br />
-              {featuresContent.title_line_2}
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-              {featuresContent.subhead}
-            </p>
-          </motion.div>
-
-          {/* Bento grid — asymmetric editorial layout */}
-          {(() => {
-            const bodyTones = [
-              "bg-foreground text-background",            // dark slab
-              "bg-primary/10 text-foreground",             // rose tint
-              "bg-muted text-foreground",                  // soft neutral
-              "bg-primary text-primary-foreground",        // brand block
-            ] as const;
-            const tagTones = [
-              "bg-background/10 text-background/80",
-              "bg-primary/15 text-primary",
-              "bg-background text-foreground/70",
-              "bg-primary-foreground/15 text-primary-foreground",
-            ] as const;
-            const subTones = [
-              "text-background/65",
-              "text-foreground/65",
-              "text-muted-foreground",
-              "text-primary-foreground/80",
-            ] as const;
-            const tags = featuresContent.items.map((it) => it.tag);
-            const features = featuresContent.items;
-            return (
-              <div className="space-y-6">
-                {/* Top row — 2 equal cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {features.slice(0, 2).map((feature, i) => {
-                    const Illust = ILLUSTRATIONS[i];
-                    return (
-                      <motion.div
-                        key={feature.title}
-                        initial={{ opacity: 0, y: 24 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                        whileHover={{ y: -6 }}
-                      >
-                        <div className={`h-full rounded-[2rem] overflow-hidden flex flex-col shadow-sm ${bodyTones[i]}`}>
-                          <div className={`${currentPreset.colors[i]} aspect-[5/3] flex items-center justify-center`}>
-                            <Illust accents={currentPreset.accents} />
-                          </div>
-                          <div className="p-7 lg:p-8">
-                            <span className={`inline-block text-[10px] font-bold tracking-[0.18em] uppercase px-2.5 py-1 rounded-full mb-4 ${tagTones[i]}`}>{tags[i]}</span>
-                            <h3 className="font-display font-bold text-2xl mb-2 tracking-[-0.02em]">{feature.title}</h3>
-                            <p className={`text-sm leading-relaxed ${subTones[i]}`}>{feature.description}</p>
-                          </div>
-                        </div>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-                {/* Bottom row — narrower left, wider right (mirrored from above) */}
-                <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-                  {features.slice(2).map((feature, rawI) => {
-                    const i = rawI + 2;
-                    const Illust = ILLUSTRATIONS[i];
-                    const isWide = rawI === 1;
-                    return (
-                      <motion.div
-                        key={feature.title}
-                        className={isWide ? "md:col-span-3" : "md:col-span-2"}
-                        initial={{ opacity: 0, y: 24 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                        whileHover={{ y: -6 }}
-                      >
-                        <div className={`h-full rounded-[2rem] overflow-hidden flex ${isWide ? "flex-col sm:flex-row" : "flex-col"} shadow-sm ${bodyTones[i]}`}>
-                          <div className={`${currentPreset.colors[i]} ${isWide ? "sm:w-1/2 aspect-[5/3] sm:aspect-auto" : "aspect-[5/3]"} flex items-center justify-center relative flex-shrink-0`}>
-                            <Illust accents={currentPreset.accents} />
-                          </div>
-                          <div className="p-7 lg:p-8 flex flex-col justify-center">
-                            <span className={`inline-block self-start text-[10px] font-bold tracking-[0.18em] uppercase px-2.5 py-1 rounded-full mb-4 ${tagTones[i]}`}>{tags[i]}</span>
-                            <h3 className="font-display font-bold text-2xl mb-2 tracking-[-0.02em]">{feature.title}</h3>
-                            <p className={`text-sm leading-relaxed ${subTones[i]}`}>{feature.description}</p>
-                          </div>
-                        </div>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })()}
-        </div>
-      </section>
-
-      {/* Social proof */}
-      <section className="py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.div
-            className="text-center mb-14"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-3xl sm:text-4xl font-display mb-4 text-foreground tracking-[-0.02em]" style={{ fontWeight: titleWeight }}>
-              {testimonialsContent.title}
-            </h2>
-          </motion.div>
-
-          <div className="flex flex-wrap justify-center gap-6 max-w-5xl mx-auto">
-            {(() => {
-              const fallbackAvatars = [avatarSarah, avatarMarcus, avatarPriya, "https://i.pravatar.cc/300?img=33", "https://i.pravatar.cc/300?img=47"];
-              return testimonialsContent.items.map((testimonial, i) => {
-                const avatar = fallbackAvatars[i] ?? fallbackAvatars[fallbackAvatars.length - 1];
-                return (
-                  <motion.div
-                    key={`${testimonial.name}-${i}`}
-                    className="basis-full sm:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]"
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                    whileHover={{ y: -4 }}
-                  >
-                    <Card className="h-full border-0 shadow-sm overflow-hidden rounded-2xl">
-                      <div className="h-[180px] overflow-hidden">
-                        <img src={avatar} alt={testimonial.name} className="w-full h-full object-cover object-center" />
-                      </div>
-                      <CardContent className="p-6">
-                        <div className="flex gap-0.5 mb-4">
-                          {[...Array(5)].map((_, j) => (
-                            <Star key={j} className="w-4 h-4 fill-primary text-primary" />
-                          ))}
-                        </div>
-                        <p className="text-foreground text-sm leading-relaxed mb-5">"{testimonial.quote}"</p>
-                        <div>
-                          <p className="font-display font-semibold text-sm text-foreground">{testimonial.name}</p>
-                          <p className="text-xs text-muted-foreground">{testimonial.role}</p>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                );
-              });
-            })()}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="pt-10 lg:pt-16 pb-12 lg:pb-16 relative">
-        <div className="max-w-4xl mx-auto px-6 lg:px-8">
-          <div className="relative pt-20 lg:pt-24">
-            <div className="absolute inset-x-0 top-0 z-20 flex justify-center pointer-events-none" aria-hidden="true">
-              <motion.div
-                initial={{ opacity: 0, y: 16, scale: 0.85 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, type: "spring", stiffness: 220, damping: 18 }}
-                className="drop-shadow-[0_18px_40px_hsl(240_30%_14%_/_0.18)]"
-              >
-                <svg width="130" height="158" viewBox="0 0 130 158" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  {/* Calendar body */}
-                  <rect x="10" y="28" width="110" height="120" rx="16" fill="hsl(var(--card))" />
-                  {/* Header bar */}
-                  <rect x="10" y="28" width="110" height="32" rx="16" fill="hsl(var(--primary))" />
-                  <rect x="10" y="44" width="110" height="16" fill="hsl(var(--primary))" />
-                  {/* Binding rings */}
-                  <rect x="38" y="14" width="10" height="28" rx="5" fill="hsl(var(--foreground))" />
-                  <rect x="82" y="14" width="10" height="28" rx="5" fill="hsl(var(--foreground))" />
-                  {/* Day grid - 5 cols x 4 rows, centered */}
-                  {[0, 1, 2, 3, 4].map((col) =>
-                    [0, 1, 2, 3].map((row) => (
-                      <rect
-                        key={`${col}-${row}`}
-                        x={21 + col * 19}
-                        y={72 + row * 18}
-                        width="12"
-                        height="10"
-                        rx="2.5"
-                        fill={col === 3 && row === 2 ? "hsl(var(--primary))" : "hsl(var(--border))"}
-                      />
-                    )),
-                  )}
-                  {/* Checkmark on highlighted day */}
-                  <path d="M75 100L78 103L84 96" stroke="hsl(var(--primary-foreground))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </motion.div>
-            </div>
-
-            <div className="bg-foreground rounded-[2.5rem] relative overflow-hidden px-6 pt-24 pb-20 lg:px-10 lg:pt-32 lg:pb-28 max-w-5xl mx-auto">
-              {/* Brand gradient orbs */}
-              <div className="absolute -top-40 -right-32 w-[500px] h-[500px] rounded-full bg-primary/30 blur-[120px] pointer-events-none" aria-hidden="true" />
-              <div className="absolute -bottom-40 -left-32 w-[420px] h-[420px] rounded-full bg-primary/20 blur-[100px] pointer-events-none" aria-hidden="true" />
-              <div className="absolute inset-x-0 top-5 flex justify-center pointer-events-none" aria-hidden="true">
-                {[
-                  { x: -110, y: 20, size: 14, color: "hsl(2 100% 70%)", shape: "circle", rot: 0 },
-                  { x: -72, y: 42, size: 10, color: "hsl(48 100% 62%)", shape: "square", rot: 35 },
-                  { x: -38, y: 12, size: 16, color: "hsl(122 48% 61%)", shape: "circle", rot: 0 },
-                  { x: -18, y: 48, size: 8, color: "hsl(217 90% 63%)", shape: "square", rot: -20 },
-                  { x: 0, y: 10, size: 12, color: "hsl(319 84% 69%)", shape: "triangle", rot: 15 },
-                  { x: 22, y: 46, size: 10, color: "hsl(31 100% 63%)", shape: "circle", rot: 0 },
-                  { x: 56, y: 14, size: 14, color: "hsl(48 100% 62%)", shape: "square", rot: 50 },
-                  { x: 78, y: 38, size: 8, color: "hsl(2 100% 70%)", shape: "circle", rot: 0 },
-                  { x: 104, y: 20, size: 12, color: "hsl(122 48% 61%)", shape: "triangle", rot: -30 },
-                  { x: -132, y: 54, size: 6, color: "hsl(217 90% 63%)", shape: "circle", rot: 0 },
-                  { x: 126, y: 48, size: 10, color: "hsl(319 84% 69%)", shape: "square", rot: 22 },
-                  { x: -146, y: 28, size: 8, color: "hsl(31 100% 63%)", shape: "triangle", rot: 40 },
-                  { x: 146, y: 24, size: 12, color: "hsl(48 100% 62%)", shape: "circle", rot: 0 },
-                  { x: -54, y: 58, size: 6, color: "hsl(122 48% 61%)", shape: "square", rot: -45 },
-                ].map((p, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute"
-                    style={{ left: `calc(50% + ${p.x}px)`, top: p.y }}
-                    initial={{ opacity: 0, scale: 0, x: -p.x, y: -p.y }}
-                    whileInView={{ opacity: 1, scale: 1, x: 0, y: 0, rotate: p.rot }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.1 + i * 0.04, duration: 0.5, type: "spring", stiffness: 250, damping: 15 }}
-                  >
-                    {p.shape === "circle" && (
-                      <div style={{ width: p.size, height: p.size, borderRadius: "50%", backgroundColor: p.color }} />
-                    )}
-                    {p.shape === "square" && (
-                      <div style={{ width: p.size, height: p.size, borderRadius: 2, backgroundColor: p.color }} />
-                    )}
-                    {p.shape === "triangle" && (
-                      <div style={{ width: 0, height: 0, borderLeft: `${p.size / 2}px solid transparent`, borderRight: `${p.size / 2}px solid transparent`, borderBottom: `${p.size}px solid ${p.color}` }} />
-                    )}
-                  </motion.div>
-                ))}
-              </div>
-
-              <div className="text-center relative z-10">
-                <motion.div
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display mb-6 text-background tracking-[-0.035em] leading-[0.95]" style={{ fontWeight: titleWeight }}>
-                    {ctaContent.title_line_1}
-                    <br />
-                    {ctaContent.title_line_2}
-                  </h2>
-                  <p className="text-background/70 text-lg lg:text-xl mb-10 max-w-lg mx-auto text-balance">
-                    {ctaContent.subhead}
-                  </p>
-                  <Button size="lg" className="text-base font-semibold px-8 h-12 bg-primary text-primary-foreground hover:bg-primary/90" asChild>
-                    <Link to="/auth">{ctaContent.cta_label} <ArrowRight className="ml-2 w-4 h-4" /></Link>
-                  </Button>
-                </motion.div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section aria-label="Tail" className="mx-auto max-w-5xl px-6 py-8"><p data-qa="BT1" className="text-sm text-muted-foreground ">Thanks for reading to the end of the page.</p><button type="button" data-qa="BT2"  className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background">Back to the top</button></section>
       {/* Footer */}
       <footer className="py-12 px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
