@@ -64,15 +64,15 @@ const TemplatePreview = (p: TemplatePreviewProps) => {
       </div>
 
       <div style={{ minWidth: 0, background: light ? "#f7f7f8" : "#27272a", border: `1px solid ${border}`, borderRadius: 8, padding: 12, boxShadow: "0 8px 24px rgba(0,0,0,.18)" }}>
-        <div style={{ fontSize: 9, fontWeight: 800, marginBottom: 8 }}>Registration</div>
+        <div style={{ fontSize: 9, fontWeight: 800, marginBottom: 8 }} data-qa="TP1">Save your place</div>
         {["Name", "Email", "Company"].map((field) => (
           <div key={field} style={{ marginBottom: 6 }}>
             <div style={{ fontSize: 8, color: muted, marginBottom: 2 }}>{field}</div>
             <div style={{ height: 16, border: `1px solid ${border}`, borderRadius: 4, background }} />
           </div>
         ))}
-        <button style={{ height: 24, width: "100%", border: 0, borderRadius: 6, background: "#e33d75", color: "#fff", fontWeight: 700, fontSize: 9, display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>
-          Register <ArrowRight size={10} />
+        <button style={{ height: 24, width: "100%", border: 0, borderRadius: 6, background: "#19192e", color: "#fff", fontWeight: 700, fontSize: 9, display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>
+          Reserve a seat <ArrowRight size={10} />
         </button>
       </div>
     </div>
